@@ -31,8 +31,8 @@ window.DADOS_PROJETO = {
   "orientacao": [],
   "financiamento": {
     "agencia": "Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP)",
-    "processo": "",
-    "modalidade": ""
+    "processo": "2025/24088-1",
+    "modalidade": "Bolsa de Iniciação Científica"
   },
   "outros_apoios": "",
   "aviso_fapesp": "As opiniões, hipóteses e conclusões ou recomendações expressas neste material são de responsabilidade do(s) autor(es) e não necessariamente refletem a visão da FAPESP.",
