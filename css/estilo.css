@@ -16,8 +16,8 @@
   --ocre: #9A5A12;
   --alerta-fundo: #FBF2E2;
   --alerta-texto: #6F420B;
-  --fonte-texto: "Literata Variable", Literata, Georgia, Cambria, "Times New Roman", serif;
-  --fonte-ui: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --fonte-texto: "Times New Roman", Times, serif;
+  --fonte-ui: "Times New Roman", Times, serif;
   --topo: 60px;
   --painel: 420px;
   --raio: 6px;
@@ -377,6 +377,19 @@ p.a-preencher, div.a-preencher { display: block; padding: .7rem .9rem; line-heig
 .pino--ativo svg { transform: scale(1.35); }
 .pino:focus { outline: none; }
 .pino:focus-visible svg { filter: drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 3px var(--tinta)); }
+/* Marcador no estilo do Folium (o pino padrão do Leaflet), com a cor da categoria. */
+.leaflet-container { font-family: var(--fonte-texto); }
+img.pino-folium { filter: var(--matiz, none); transition: filter .15s ease-out; }
+.pino-folium.pino--ativo { filter: var(--matiz, none) drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 4px var(--tinta)); }
+.pino-folium:focus { outline: none; }
+.pino-folium:focus-visible { filter: var(--matiz, none) drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 3px var(--tinta)); }
+.popup-ponto .leaflet-popup-content { margin: 12px 14px; font-family: var(--fonte-texto); font-size: 1rem; line-height: 1.4; width: 240px; }
+.popup-ponto .popup-categoria { margin: 0 0 .15rem; font-size: .875rem; color: var(--tinta-2); }
+.popup-ponto .popup-nome { margin: 0 0 .5rem; font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.popup-ponto .popup-foto { display: block; width: 100%; height: 140px; object-fit: cover; border-radius: 4px; margin: 0 0 .5rem; background: var(--cal); }
+.popup-ponto .popup-resumo { margin: 0 0 .6rem; font-size: .9375rem; color: var(--tinta-2); }
+.popup-ponto .popup-botao { font: inherit; font-size: .9375rem; color: #fff; background: var(--azul, #1F4F8F); border: 0; border-radius: 4px; padding: .35rem .7rem; cursor: pointer; }
+.popup-ponto .popup-botao:hover, .popup-ponto .popup-botao:focus-visible { background: var(--azul-escuro, #163B6C); }
 
 .leaflet-tooltip.placa-dica {
   --cor-placa: var(--cor, var(--azul));

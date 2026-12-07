@@ -21,13 +21,56 @@
 
   /* ---------- Mapa ---------- */
 
+  // Marcador no estilo do Folium: o pino padrão do Leaflet (arquivos em bibliotecas/leaflet/images),
+  // tingido com a cor da categoria.
+  var PASTA_ICONES = 'bibliotecas/leaflet/images/';
+  var iconesFolium = {};
   function icone(p) {
-    var w = 26, h = 36;
-    var svg = '<svg viewBox="0 0 26 36" width="' + w + '" height="' + h + '" aria-hidden="true" focusable="false">' +
-      '<path d="M13 34.6C13 34.6 2.2 21.8 2.2 13A10.8 10.8 0 0 1 23.8 13C23.8 21.8 13 34.6 13 34.6Z" ' +
-      'fill="' + p.categoria.cor + '" stroke="#FFFFFF" stroke-width="2"/>' +
-      '<circle cx="13" cy="13" r="4.3" fill="#FFFFFF"/></svg>';
-    return L.divIcon({ className: 'pino', html: svg, iconSize: [w, h], iconAnchor: [w / 2, h - 1], tooltipAnchor: [0, -h + 3] });
+    var cor = p.categoria.cor || '';
+    if (iconesFolium[cor]) return iconesFolium[cor];
+    var classe = 'pino-cor-' + Object.keys(iconesFolium).length;
+    var giro = matiz(cor);
+    if (giro) {
+      var estilo = document.createElement('style');
+      estilo.textContent = 'img.pino-folium.' + classe + ' { --matiz: ' + giro + '; }';
+      document.head.appendChild(estilo);
+    }
+    iconesFolium[cor] = L.icon({
+      iconUrl: PASTA_ICONES + 'marker-icon.png', iconRetinaUrl: PASTA_ICONES + 'marker-icon-2x.png',
+      shadowUrl: PASTA_ICONES + 'marker-shadow.png', className: 'pino-folium ' + classe,
+      iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], tooltipAnchor: [0, -36], shadowSize: [41, 41]
+    });
+    return iconesFolium[cor];
+  }
+
+  // Diferença de matiz entre a cor da categoria e o azul do pino padrão (cerca de 207°).
+  function matiz(cor) {
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(cor || '');
+    if (!m) return '';
+    var r = parseInt(m[1], 16) / 255, g = parseInt(m[2], 16) / 255, b = parseInt(m[3], 16) / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), h = 0, dd = max - min;
+    if (!dd) return 'grayscale(1)';
+    if (max === r) h = ((g - b) / dd) % 6; else if (max === g) h = (b - r) / dd + 2; else h = (r - g) / dd + 4;
+    h = (h * 60 + 360) % 360;
+    var giro = Math.round(h - 207);
+    return Math.abs(giro) < 12 ? '' : 'hue-rotate(' + giro + 'deg)';
+  }
+
+  function resumoCurto(texto, limite) {
+    var t = String(texto || '').replace(/[*_#>`]/g, '').replace(/\s+/g, ' ').trim();
+    if (t.length <= limite) return t;
+    t = t.slice(0, limite);
+    return t.slice(0, Math.max(t.lastIndexOf(' '), limite - 20)) + '…';
+  }
+
+  function conteudoPopup(p) {
+    var foto = p.fotos[0];
+    return '<p class="popup-categoria">' + S.escapar(p.categoria.nome) + '</p>' +
+      '<p class="popup-nome">' + S.escapar(p.nome) + '</p>' +
+      (foto ? '<img class="popup-foto" src="' + S.escapar(foto.src) + '" alt="' + S.escapar(foto.alt) + '" loading="lazy">' : '') +
+      (p.descricao ? '<p class="popup-resumo">' + S.escapar(resumoCurto(p.descricao, 150)) + '</p>' : '') +
+      '<button type="button" class="popup-botao" data-popup-id="' + S.escapar(p.id) + '">Ver detalhes' +
+      (p.fotos.length > 1 ? ' e ' + p.fotos.length + ' fotos' : '') + '</button>';
   }
 
   function rotular(m, p) {
@@ -112,6 +155,15 @@
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);
     vigiarFundo(bases);
 
+    // Botão "Ver detalhes" dentro do popup: abre o ponto no painel lateral.
+    elMapa.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-popup-id]');
+      if (!b) return;
+      e.preventDefault();
+      mapa.closePopup();
+      selecionar(b.getAttribute('data-popup-id'), { origem: 'lista' });
+    });
+
     d.pontos.forEach(function (p) {
       if (!p.coords) return;
       var m = L.marker([p.coords.lat, p.coords.lng], { icon: icone(p), keyboard: true, riseOnHover: true });
@@ -119,14 +171,20 @@
         var t = e.tooltip.getElement();
         if (t) { t.style.setProperty('--cor', p.categoria.cor); t.style.setProperty('--cor-texto', p.categoria.corTexto); }
       });
-      m.on('click', function () { selecionar(p.id, { origem: 'mapa' }); });
+      m.bindPopup(function () { return conteudoPopup(p); }, { className: 'popup-ponto', maxWidth: 270, minWidth: 220, autoPanPadding: [30, 30] });
+      // No computador, o clique também abre o ponto no painel lateral; no celular, o popup tem o botão "Ver detalhes".
+      m.on('click', function () { if (!telaEstreita.matches) selecionar(p.id, { origem: 'mapa' }); });
+      // O elemento do marcador só existe depois que o mapa ganha uma posição; por isso o rótulo
+      // de acessibilidade é aplicado no evento "add".
+      m.on('add', function () {
+        var el = m.getElement();
+        if (el) {
+          el.setAttribute('role', 'button');
+          el.setAttribute('aria-label', p.nome + ' (' + p.categoria.nome + ')');
+        }
+      });
       m.addTo(mapa);
       rotular(m, p);
-      var el = m.getElement();
-      if (el) {
-        el.setAttribute('role', 'button');
-        el.setAttribute('aria-label', p.nome + ' (' + p.categoria.nome + ')');
-      }
       marcadores[p.id] = m;
     });
     enquadrarTodos(false);
@@ -159,8 +217,11 @@
     var alvo = L.latLng(p.coords.lat, p.coords.lng);
     if (mapa.getZoom() >= 16 && mapa.getBounds().pad(-0.18).contains(alvo)) return;
     var zoom = Math.max(mapa.getZoom(), 17);
-    if (animar === false || reduzMovimento) mapa.setView(alvo, zoom);
-    else mapa.flyTo(alvo, zoom, { duration: 0.6 });
+    // Deixa o marcador um pouco abaixo do centro, para sobrar espaço para o popup acima dele.
+    var desvio = Math.min(160, mapa.getSize().y * 0.25);
+    var centro = mapa.unproject(mapa.project(alvo, zoom).subtract([0, desvio]), zoom);
+    if (animar === false || reduzMovimento) mapa.setView(centro, zoom);
+    else mapa.flyTo(centro, zoom, { duration: 0.6 });
   }
 
   /* ---------- Painel ---------- */

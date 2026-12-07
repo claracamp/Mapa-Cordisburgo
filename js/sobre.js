@@ -216,7 +216,7 @@
       '<li>Biblioteca de mapas: <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> 1.9.4 (licença BSD de 2 cláusulas).</li>' +
       '<li>Painel de edição: <a href="https://decapcms.org" target="_blank" rel="noopener">Decap CMS</a> (licença MIT).</li>' +
       '<li>QR code: qrcode-generator, de Kazuhiko Arase (licença MIT). “QR Code” é marca registrada da DENSO WAVE.</li>' +
-      '<li>Fontes tipográficas: Literata e Barlow Semi Condensed (SIL Open Font License 1.1), guardadas no próprio site.</li>' +
+      '<li>Fonte tipográfica: Times New Roman, do sistema de quem acessa o site.</li>' +
       '<li>Site estático, sem banco de dados, sem serviços pagos e sem chaves de acesso. Os dados ficam em arquivos de texto abertos ' +
       '(dados/pontos.js e dados/projeto.js) e podem ser baixados em CSV, GeoJSON e KML na <a href="lista.html">lista de pontos</a>.</li>' +
       '</ul>');
