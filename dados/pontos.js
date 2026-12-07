@@ -40,7 +40,7 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.1204288, -44.3218079",
       "descricao": "",
-      "fotos": [],
+      "fotos": ["museucasaguimaraesrosa.JPG", "museucasaguimaraesrosa1.JPG", "museucasaguimaraesrosa3.JPG"],
       "videos": [],
       "fontes": "",
       "id": "museu-casa-guimaraes-rosa"
@@ -140,7 +140,7 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.1171708, -44.3226712",
       "descricao": "",
-      "fotos": [],
+      "fotos": ["portalgrandesertao1.JPG"],
       "videos": [],
       "fontes": "",
       "id": "portal-grande-sertao"
