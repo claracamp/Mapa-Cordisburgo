@@ -109,10 +109,10 @@ window.DADOS_PONTOS = {
       "nome": "Centro de Artesanato de Cordisburgo",
       "categoria": "Espaços",
       "coordenadas": "-19.1273707, -44.3225556",
-      "descricao": "",
-      "fotos": [],
+      "descricao": "A Produzart é a Associação dos Artesãos e Produtores Caseiros de Cordisburgo, uma entidade sem fins lucrativos fundada em 2003, que completou 20 anos em 2023. Ela reúne artesãos e pequenos produtores da cidade e mantém o centro onde eles expõem e vendem seus trabalhos, como artesanato e produtos caseiros. Na prática, é um ponto de geração de renda local e também de turismo. Não achei detalhes confiáveis sobre o acervo nem sobre o funcionamento do centro, então vale confirmar com a associação".
+      "fotos": [102_2633.JPG], [102_2634.JPG], [102_2635.JPG]
       "videos": [],
-      "fontes": "",
+      "fontes": "https://www.cordisnoticias.com.br/2023/05/produzart-completa-20-anos-de-fundacao.html; https://casadosdados.com.br/solucao/cnpj/associacao-dos-artesaos-e-produtores-caseiros-de-cordisburgo-produzart-05945244000160",
       "id": "centro-de-artesanato-de-cordisburgo"
     },
     {
