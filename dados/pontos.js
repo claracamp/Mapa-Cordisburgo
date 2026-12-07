@@ -61,6 +61,188 @@ window.DADOS_PONTOS = {
           "data": "2026",
           "local": "Cordisburgo (MG)",
           "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "01.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "02.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "03.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "05.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "06.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "07.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "08.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "09.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "10.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "11.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "12.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "13.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "14.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "15.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "16.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "17.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "18.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "19.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "20.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "21.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "22.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "23.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "24.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "25.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "26.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "27.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
         }
       ],
       "videos": [],
