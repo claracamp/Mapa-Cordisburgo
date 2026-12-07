@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa interativo de Cordisburgo (MG)</title>
+  <meta name="description" content="Mapa interativo com espaços e ruas de Cordisburgo (MG), terra natal de João Guimarães Rosa. Pesquisa de Clara Campetelli Amaral (USP), com apoio da FAPESP.">
+  <meta name="author" content="Clara Campetelli Amaral">
+  <meta name="theme-color" content="#1F4F8F">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mapa interativo de Cordisburgo (MG)">
+  <meta property="og:description" content="Espaços e ruas de Cordisburgo (MG), terra natal de João Guimarães Rosa, mapeados em pesquisa da USP com apoio da FAPESP.">
+  <meta name="DC.title" content="Mapa interativo de Cordisburgo (MG)">
+  <meta name="DC.creator" content="Amaral, Clara Campetelli">
+  <meta name="DC.language" content="pt-BR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="bibliotecas/fontes/fontes.css">
+  <link rel="stylesheet" href="bibliotecas/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>
+    /* Guarda erros de digitação nos arquivos de dados, para mostrá-los de forma legível. */
+    window.__errosDados = [];
+    window.addEventListener('error', function (e) {
+      if (e.filename && /\/dados\//.test(e.filename)) {
+        window.__errosDados.push({ arquivo: e.filename.split('/').slice(-2).join('/'), linha: e.lineno, mensagem: e.message });
+      }
+    }, true);
+  </script>
+</head>
+<body class="pagina-mapa">
+  <a class="pular" href="#painel">Pular para as informações dos pontos</a>
+
+  <header class="topo">
+    <a class="marca" href="index.html">
+      <span class="placa placa--marca" data-nome-curto>Cordisburgo</span>
+      <span class="marca-complemento">Mapa interativo</span>
+    </a>
+    <nav class="navegacao" aria-label="Seções do site">
+      <a href="index.html" aria-current="page">Mapa</a>
+      <a href="lista.html">Lista de pontos</a>
+      <a href="sobre.html">Sobre o projeto</a>
+    </nav>
+  </header>
+
+  <main class="layout-mapa">
+    <section class="painel" id="painel" tabindex="-1" aria-label="Informações dos pontos">
+      <div class="painel-conteudo" id="painel-conteudo">
+        <noscript><p>Este site precisa de JavaScript ativado para mostrar o mapa. A <a href="lista.html">lista de pontos</a> também precisa dele.</p></noscript>
+      </div>
+      <footer class="rodape" id="rodape" role="contentinfo"></footer>
+    </section>
+    <div class="mapa-area">
+      <div class="mapa" id="mapa" role="region" aria-label="Mapa de Cordisburgo com os pontos da pesquisa"></div>
+    </div>
+  </main>
+
+  <script src="bibliotecas/leaflet/leaflet.js"></script>
+  <script src="dados/projeto.js"></script>
+  <script src="dados/pontos.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/mapa.js"></script>
+</body>
+</html>

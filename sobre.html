@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre o projeto – Mapa interativo de Cordisburgo (MG)</title>
+  <meta name="description" content="Apresentação, objetivos, metodologia, autoria, financiamento e sugestão de citação do Mapa interativo de Cordisburgo (MG).">
+  <meta name="author" content="Clara Campetelli Amaral">
+  <meta name="theme-color" content="#1F4F8F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="bibliotecas/fontes/fontes.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>
+    window.__errosDados = [];
+    window.addEventListener('error', function (e) {
+      if (e.filename && /\/dados\//.test(e.filename)) {
+        window.__errosDados.push({ arquivo: e.filename.split('/').slice(-2).join('/'), linha: e.lineno, mensagem: e.message });
+      }
+    }, true);
+  </script>
+</head>
+<body class="pagina-texto">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="index.html">
+      <span class="placa placa--marca" data-nome-curto>Cordisburgo</span>
+      <span class="marca-complemento">Mapa interativo</span>
+    </a>
+    <nav class="navegacao" aria-label="Seções do site">
+      <a href="index.html">Mapa</a>
+      <a href="lista.html">Lista de pontos</a>
+      <a href="sobre.html" aria-current="page">Sobre o projeto</a>
+    </nav>
+  </header>
+
+  <div class="layout-texto">
+    <nav class="sumario" id="sumario-sobre" aria-label="Seções desta página"></nav>
+    <main class="texto-pagina" id="conteudo" tabindex="-1">
+      <div id="conteudo-sobre">
+        <noscript><p>Esta página precisa de JavaScript ativado para mostrar as informações do projeto.</p></noscript>
+      </div>
+    </main>
+  </div>
+
+  <footer class="rodape rodape--pagina" id="rodape" role="contentinfo"></footer>
+
+  <script src="bibliotecas/qrcode/qrcode.js"></script>
+  <script src="dados/projeto.js"></script>
+  <script src="dados/pontos.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/sobre.js"></script>
+</body>
+</html>

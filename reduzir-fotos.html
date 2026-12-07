@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Reduzir fotos – Mapa interativo de Cordisburgo (MG)</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../bibliotecas/fontes/fontes.css">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <style>
+    .ferramenta { max-width: 46rem; margin: 0 auto; padding: 40px 22px 64px; }
+    .ferramenta h1 { font-size: 2rem; line-height: 1.2; margin: 1rem 0 .6rem; }
+    .ferramenta p, .ferramenta li { font-size: 1.0625rem; }
+    .opcoes { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; margin: 1.5rem 0; padding: 1rem 1.2rem; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); font-family: var(--fonte-ui); }
+    .opcoes label { display: grid; gap: .3rem; font-weight: 500; }
+    .opcoes select, .opcoes input[type=file] { font: inherit; }
+    .resultado { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .resultado li { display: grid; grid-template-columns: 64px 1fr auto; gap: .9rem; align-items: center; padding: .6rem .8rem; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); font-family: var(--fonte-ui); }
+    .resultado img { width: 64px; height: 48px; object-fit: cover; border-radius: 3px; background: var(--linha); }
+    .resultado .nome { font-weight: 600; overflow-wrap: anywhere; }
+    .resultado .detalhe { color: var(--tinta-2); font-size: .9375rem; }
+    .resultado .erro { color: var(--alerta-texto); }
+  </style>
+</head>
+<body>
+  <main class="ferramenta">
+    <span class="placa placa--marca">Reduzir fotos</span>
+    <h1>Fotos menores para o site</h1>
+    <p>Use esta página antes de enviar fotos <strong>direto pelo GitHub</strong>. O painel de edição já reduz as fotos sozinho, então quem usa o painel não precisa dela.</p>
+    <p>As fotos são processadas no seu próprio navegador e nada é enviado para a internet. O resultado é uma cópia em JPEG com no máximo a largura escolhida, nome de arquivo sem espaços nem acentos e sem a localização GPS gravada pelo celular. As fotos originais não são alteradas.</p>
+
+    <div class="opcoes">
+      <label>Fotos
+        <input type="file" id="arquivos" accept="image/*" multiple>
+      </label>
+      <label>Largura máxima
+        <select id="largura">
+          <option value="1600">1600 pixels (mais leve)</option>
+          <option value="2000" selected>2000 pixels (recomendado)</option>
+          <option value="2560">2560 pixels (mais detalhe)</option>
+        </select>
+      </label>
+      <button type="button" class="botao botao--principal" id="baixar-todas" hidden>Baixar todas</button>
+    </div>
+
+    <ul class="resultado" id="resultado" aria-live="polite"></ul>
+    <p class="nota">Fotos no formato HEIC (padrão do iPhone) podem não abrir em alguns navegadores. Nesse caso, no iPhone, vá em Ajustes › Câmera › Formatos e escolha “Mais Compatível”, ou envie a foto por e-mail ou WhatsApp para você mesma, que ela chega em JPEG.</p>
+    <p><a href="../index.html">Voltar ao mapa</a></p>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    var entrada = document.getElementById('arquivos');
+    var lista = document.getElementById('resultado');
+    var botaoTodas = document.getElementById('baixar-todas');
+    var prontos = [];
+
+    function tamanho(bytes) {
+      return bytes > 1048576 ? (bytes / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.round(bytes / 1024) + ' KB';
+    }
+    function nomeLimpo(nome) {
+      var base = nome.replace(/\.[^.]+$/, '');
+      var limpo = base.normalize ? base.normalize('NFD').replace(new RegExp('\\p{M}', 'gu'), '') : base;
+      limpo = limpo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      return (limpo || 'foto') + '.jpg';
+    }
+    function abrir(arquivo) {
+      if (window.createImageBitmap) {
+        return createImageBitmap(arquivo, { imageOrientation: 'from-image' }).catch(function () { return abrirComImagem(arquivo); });
+      }
+      return abrirComImagem(arquivo);
+    }
+    function abrirComImagem(arquivo) {
+      return new Promise(function (ok, falha) {
+        var url = URL.createObjectURL(arquivo);
+        var img = new Image();
+        img.onload = function () { ok(img); };
+        img.onerror = function () { URL.revokeObjectURL(url); falha(new Error('formato não reconhecido')); };
+        img.src = url;
+      });
+    }
+    function processar(arquivo, larguraMax) {
+      return abrir(arquivo).then(function (imagem) {
+        var w = imagem.width, h = imagem.height;
+        var escala = Math.min(1, larguraMax / w);
+        var tela = document.createElement('canvas');
+        tela.width = Math.round(w * escala);
+        tela.height = Math.round(h * escala);
+        var ctx = tela.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, tela.width, tela.height);
+        ctx.drawImage(imagem, 0, 0, tela.width, tela.height);
+        return new Promise(function (ok) {
+          tela.toBlob(function (blob) { ok({ blob: blob, w: w, h: h, nw: tela.width, nh: tela.height }); }, 'image/jpeg', 0.82);
+        });
+      });
+    }
+    function baixar(item) {
+      var a = document.createElement('a');
+      a.href = item.url;
+      a.download = item.nome;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    entrada.addEventListener('change', function () {
+      var arquivos = Array.prototype.slice.call(entrada.files || []);
+      var larguraMax = +document.getElementById('largura').value;
+      lista.innerHTML = '';
+      prontos = [];
+      botaoTodas.hidden = true;
+      arquivos.reduce(function (fila, arquivo) {
+        return fila.then(function () {
+          var li = document.createElement('li');
+          li.innerHTML = '<span></span><span><span class="nome"></span><br><span class="detalhe">Processando…</span></span><span></span>';
+          li.querySelector('.nome').textContent = arquivo.name;
+          lista.appendChild(li);
+          return processar(arquivo, larguraMax).then(function (r) {
+            var nome = nomeLimpo(arquivo.name);
+            var url = URL.createObjectURL(r.blob);
+            var item = { nome: nome, url: url };
+            prontos.push(item);
+            var miniatura = document.createElement('img');
+            miniatura.src = url;
+            miniatura.alt = '';
+            li.children[0].appendChild(miniatura);
+            li.querySelector('.nome').textContent = nome;
+            li.querySelector('.detalhe').textContent = r.w + '×' + r.h + ', ' + tamanho(arquivo.size) + '  →  ' + r.nw + '×' + r.nh + ', ' + tamanho(r.blob.size);
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'botao';
+            b.textContent = 'Baixar';
+            b.addEventListener('click', function () { baixar(item); });
+            li.children[2].appendChild(b);
+            botaoTodas.hidden = prontos.length < 2;
+          }).catch(function () {
+            li.querySelector('.detalhe').className = 'detalhe erro';
+            li.querySelector('.detalhe').textContent = 'Não foi possível abrir este arquivo (talvez seja HEIC; veja a nota abaixo).';
+          });
+        });
+      }, Promise.resolve());
+    });
+    botaoTodas.addEventListener('click', function () {
+      prontos.forEach(function (item, i) { setTimeout(function () { baixar(item); }, i * 400); });
+    });
+  })();
+  </script>
+</body>
+</html>

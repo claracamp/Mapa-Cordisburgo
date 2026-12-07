@@ -1,0 +1,384 @@
+# =============================================================================
+#  PAINEL DE EDIÇÃO DO SITE (Decap CMS)
+# =============================================================================
+#  A ÚNICA LINHA QUE VOCÊ PRECISA TROCAR é a do "site_domain", logo abaixo.
+#  Escreva ali o endereço do projeto de login que você criar na Netlify
+#  (exemplo: mapa-cordisburgo-login.netlify.app), sem "https://" e sem barra.
+#  O guia passo a passo (arquivo LEIA-ME) explica como.
+# =============================================================================
+
+backend:
+  name: github
+  branch: main
+
+  # >>> TROQUE AQUI: endereço do projeto de login na Netlify
+  site_domain: NOME-DO-SEU-LOGIN.netlify.app
+
+  # Repositório do GitHub (usuario/repositorio). No GitHub Pages o painel
+  # descobre sozinho; só preencha se um dia usar um domínio próprio.
+  repo: usuario/repositorio
+
+  commit_messages:
+    create: 'Cria {{collection}} pelo painel'
+    update: 'Atualiza {{collection}} pelo painel'
+    delete: 'Remove {{collection}} pelo painel'
+    uploadMedia: 'Envia o arquivo {{path}} pelo painel'
+    deleteMedia: 'Apaga o arquivo {{path}} pelo painel'
+
+locale: pt
+show_preview_links: false
+
+# Pasta das fotos (e de eventuais vídeos enviados como arquivo)
+media_folder: fotos
+public_folder: fotos
+
+# Fotos enviadas pelo painel são reduzidas para 2000 pixels de largura
+# e perdem a localização GPS gravada pelo celular.
+media_processing:
+  enabled: true
+  width: 2000
+  quality: 82
+  strip_metadata: true
+
+collections:
+
+  # ---------------------------------------------------------------------------
+  - name: pontos
+    label: Pontos do mapa
+    description: 'Todos os pontos do mapa ficam em um só arquivo. Clique em “Pontos do mapa (todos)” para abrir.'
+    format: pontos-js
+    extension: js
+    editor:
+      preview: false
+    files:
+      - name: pontos
+        label: Pontos do mapa (todos)
+        file: dados/pontos.js
+        fields:
+          - name: categorias
+            label: Categorias (camadas do mapa e suas cores)
+            label_singular: categoria
+            widget: list
+            collapsed: true
+            summary: '{{fields.nome}}'
+            fields:
+              - name: nome
+                label: Nome da categoria
+                widget: string
+              - name: cor
+                label: Cor no mapa
+                widget: color
+                allowInput: true
+                default: '#1F4F8F'
+                hint: 'Prefira cores escuras: o nome do lugar aparece em letras brancas sobre ela.'
+              - name: descricao
+                label: Descrição curta
+                widget: string
+                required: false
+
+          - name: pontos
+            label: Pontos
+            label_singular: ponto
+            widget: list
+            collapsed: true
+            summary: '{{fields.nome}} ({{fields.categoria}})'
+            hint: 'Clique no nome de um ponto para abrir. Para criar um ponto novo, use o botão “Adicionar ponto” no fim da lista.'
+            fields:
+              - name: nome
+                label: Nome do lugar
+                widget: string
+
+              - name: categoria
+                label: Categoria
+                widget: string
+                hint: 'Escreva igual ao nome de uma categoria acima (por exemplo: Espaços ou Ruas). Uma categoria nova ganha uma cor automática.'
+
+              - name: coordenadas
+                label: Coordenadas (latitude, longitude)
+                widget: string
+                hint: 'No Google Maps, clique com o botão direito em cima do lugar e clique nos números que aparecem no topo do menu: eles são copiados. Depois cole aqui. Exemplo: -19.12345, -44.32101'
+                pattern:
+                  - '^\s*-?\d{1,2}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?\s*$|^\s*-?\d{1,2}(,\d+)?\s*;\s*-?\d{1,3}(,\d+)?\s*$'
+                  - 'Use o formato copiado do Google Maps, por exemplo: -19.12345, -44.32101'
+
+              - name: descricao
+                label: Descrição
+                widget: markdown
+                required: false
+                buttons: [bold, italic, link, bulleted-list, numbered-list, quote]
+                editor_components: []
+                modes: [rich_text, raw]
+
+              - name: fotos
+                label: Fotos
+                label_singular: foto
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.legenda}}'
+                hint: 'A primeira foto aparece maior. Arraste as fotos para mudar a ordem.'
+                fields:
+                  - name: arquivo
+                    label: Arquivo da foto
+                    widget: image
+                    choose_url: true
+                    hint: 'Clique em “Escolha uma imagem”, depois em “Enviar novo” para mandar uma foto do computador e, por fim, em “Escolher selecionado”. Prefira nomes de arquivo sem espaços nem acentos (ex.: museu-fachada.jpg).'
+                  - name: legenda
+                    label: Legenda
+                    widget: string
+                  - name: descricao_alternativa
+                    label: Descrição para leitores de tela (texto alternativo)
+                    widget: string
+                    required: false
+                    hint: 'Uma frase dizendo o que aparece na foto, para quem não enxerga. Ex.: Fachada de casa branca com janelas azuis.'
+                  - name: autoria
+                    label: Autoria (crédito)
+                    widget: string
+                    default: Clara Campetelli Amaral
+                  - name: data
+                    label: Data do registro
+                    widget: string
+                    required: false
+                    hint: 'Ex.: 2025-07-14 (aparece como 14 jul. 2025), 2025-07 (jul. 2025) ou um texto como “julho de 2025”.'
+                  - name: local
+                    label: Local do registro
+                    widget: string
+                    required: false
+                    hint: 'Ex.: Cordisburgo (MG)'
+                  - name: direitos
+                    label: Direitos ou fonte (se a foto for de outra pessoa ou de um acervo)
+                    widget: string
+                    required: false
+                    hint: 'Ex.: Acervo do Museu Casa Guimarães Rosa. Reprodução autorizada.'
+
+              - name: videos
+                label: Vídeos (links)
+                label_singular: vídeo
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.titulo}}'
+                fields:
+                  - name: url
+                    label: Link do vídeo
+                    widget: string
+                    hint: 'YouTube, Vimeo ou Google Drive (compartilhado como “qualquer pessoa com o link”) aparecem dentro do site. Outros links abrem em nova aba.'
+                    pattern: ['^\s*https?://', 'O link precisa começar com https://']
+                  - name: titulo
+                    label: Título
+                    widget: string
+                  - name: autoria
+                    label: Autoria (crédito)
+                    widget: string
+                    default: Clara Campetelli Amaral
+                  - name: data
+                    label: Data do registro
+                    widget: string
+                    required: false
+                  - name: local
+                    label: Local do registro
+                    widget: string
+                    required: false
+                  - name: direitos
+                    label: Direitos ou fonte (se o vídeo for de outra pessoa)
+                    widget: string
+                    required: false
+
+              - name: fontes
+                label: Fontes e referências
+                widget: markdown
+                required: false
+                buttons: [bold, italic, link, bulleted-list]
+                editor_components: []
+                modes: [rich_text, raw]
+
+              - name: id
+                label: Identificador do link direto (não altere depois de publicado)
+                widget: string
+                required: false
+                hint: 'Forma o link direto do ponto (endereço do site + #identificador). Em pontos novos, pode deixar em branco: o site cria a partir do nome.'
+
+  # ---------------------------------------------------------------------------
+  - name: projeto
+    label: Sobre o projeto
+    description: 'Textos da página “Sobre o projeto”, autoria, orientação, financiamento, versão e créditos do rodapé.'
+    format: projeto-js
+    extension: js
+    editor:
+      preview: false
+    files:
+      - name: projeto
+        label: Sobre o projeto, autoria e créditos
+        file: dados/projeto.js
+        fields:
+          - name: titulo
+            label: Título do site
+            widget: string
+          - name: nome_curto
+            label: Nome curto (aparece na placa azul do topo)
+            widget: string
+            default: Cordisburgo
+          - name: subtitulo
+            label: Subtítulo
+            widget: string
+            required: false
+          - name: resumo
+            label: Resumo (aparece ao lado do mapa)
+            widget: text
+            required: false
+          - name: descricao
+            label: Descrição do projeto (seção “Apresentação”)
+            widget: markdown
+            required: false
+            buttons: [bold, italic, link, bulleted-list, numbered-list, quote]
+            editor_components: []
+            modes: [rich_text, raw]
+            hint: 'Tema, pergunta de pesquisa e contexto.'
+          - name: objetivos
+            label: Objetivos
+            label_singular: objetivo
+            widget: list
+            required: false
+            field:
+              name: objetivo
+              label: Objetivo
+              widget: text
+          - name: metodologia
+            label: Metodologia de escolha dos pontos
+            widget: markdown
+            required: false
+            buttons: [bold, italic, link, bulleted-list, numbered-list, quote]
+            editor_components: []
+            modes: [rich_text, raw]
+            hint: 'Critérios de escolha dos pontos, fontes consultadas, período e forma dos registros (fotos, vídeos, coordenadas).'
+          - name: origem_dos_dados
+            label: Origem dos dados
+            widget: markdown
+            required: false
+            buttons: [bold, italic, link, bulleted-list]
+            editor_components: []
+            modes: [rich_text, raw]
+          - name: autoria
+            label: Autoria
+            label_singular: autor(a)
+            widget: list
+            summary: '{{fields.nome}}'
+            fields:
+              - name: nome
+                label: Nome completo
+                widget: string
+              - name: nome_citacao
+                label: Nome na citação
+                widget: string
+                required: false
+                hint: 'Só preencha se a citação automática sair errada. Ex.: AMARAL, Clara Campetelli'
+              - name: instituicao
+                label: Instituição
+                widget: string
+                required: false
+              - name: funcao
+                label: Função no projeto
+                widget: string
+                required: false
+              - name: lattes
+                label: Link do Currículo Lattes
+                widget: string
+                required: false
+              - name: orcid
+                label: ORCID
+                widget: string
+                required: false
+                hint: 'Ex.: 0000-0002-1825-0097'
+              - name: email
+                label: E-mail (fica público no site)
+                widget: string
+                required: false
+          - name: orientacao
+            label: Orientação
+            label_singular: orientador(a)
+            widget: list
+            required: false
+            summary: '{{fields.nome}}'
+            fields:
+              - name: nome
+                label: Nome completo
+                widget: string
+              - name: instituicao
+                label: Instituição
+                widget: string
+                required: false
+              - name: lattes
+                label: Link do Currículo Lattes
+                widget: string
+                required: false
+          - name: financiamento
+            label: Financiamento
+            widget: object
+            collapsed: false
+            fields:
+              - name: agencia
+                label: Agência de fomento
+                widget: string
+                default: Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP)
+              - name: processo
+                label: Número do processo
+                widget: string
+                required: false
+                hint: 'A FAPESP exige o número do processo no formato aaaa/nnnnn-d (ano, número e dígito). Ex.: 2025/01234-5'
+                pattern: ['^\s*$|^\s*\d{2,4}/\d{4,6}-\d\s*$', 'Use o formato aaaa/nnnnn-d, por exemplo 2025/01234-5']
+              - name: modalidade
+                label: Modalidade
+                widget: string
+                required: false
+                hint: 'Ex.: Bolsa de Iniciação Científica'
+          - name: outros_apoios
+            label: Outros apoios
+            widget: markdown
+            required: false
+            buttons: [bold, italic, link]
+            editor_components: []
+          - name: aviso_fapesp
+            label: Declaração de responsabilidade exigida pela FAPESP
+            widget: text
+            required: false
+            hint: 'Texto padrão da FAPESP para materiais sem revisão por pares, como páginas na internet. Pode ajustar “do(s) autor(es)” para “da autora”, mas não apague.'
+          - name: agradecimentos
+            label: Agradecimentos
+            widget: markdown
+            required: false
+            buttons: [bold, italic, link]
+            editor_components: []
+          - name: versao
+            label: Versão
+            widget: string
+            hint: 'Aumente a cada atualização importante: 1.0, 1.1, 2.0…'
+          - name: data_versao
+            label: Data desta versão
+            widget: datetime
+            format: 'YYYY-MM-DD'
+            date_format: 'DD/MM/YYYY'
+            time_format: false
+            picker_utc: true
+          - name: local_publicacao
+            label: Local (usado na citação)
+            widget: string
+            default: São Paulo
+          - name: url_oficial
+            label: Endereço oficial do site
+            widget: string
+            required: false
+            hint: 'Preencha depois de publicar, por exemplo https://seu-usuario.github.io/mapa-cordisburgo/ — é usado na citação e no QR code.'
+          - name: citacao_personalizada
+            label: Citação personalizada
+            widget: text
+            required: false
+            hint: 'Se preenchida, substitui as citações automáticas (ABNT e APA).'
+          - name: direitos_imagens
+            label: Direitos de uso das imagens
+            widget: text
+            required: false
+          - name: palavras_chave
+            label: Palavras-chave
+            widget: list
+            required: false
+            hint: 'Separe por vírgulas.'

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel de edição – Mapa interativo de Cordisburgo (MG)</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+    .aviso-painel { max-width: 40rem; margin: 12vh auto; padding: 0 24px; font-family: Georgia, "Times New Roman", serif; color: #1D2733; line-height: 1.6; }
+    .aviso-painel h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .8rem; }
+    .aviso-painel code { background: #F1F2EE; padding: .1em .35em; border-radius: 4px; font-size: .95em; }
+    .aviso-painel ol { padding-left: 1.3rem; }
+    .aviso-painel .placa { display: inline-block; font-family: "Arial Narrow", Arial, sans-serif; font-weight: 700; color: #fff; background: #1F4F8F; border-radius: 5px; padding: .3em .7em; box-shadow: inset 0 0 0 2px #1F4F8F, inset 0 0 0 3.5px #fff; margin-bottom: 1.2rem; }
+    .aviso-painel a { color: #1F4F8F; }
+  </style>
+</head>
+<body>
+  <div class="aviso-painel" id="aviso-painel">
+    <span class="placa">Painel de edição</span>
+    <p>Carregando o painel de edição…</p>
+  </div>
+
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="formatos-dados.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // O painel (Decap CMS, gratuito e de código aberto) é carregado de um destes endereços.
+    var FONTES = [
+      'https://cdn.jsdelivr.net/npm/decap-cms@3/dist/decap-cms.js',
+      'https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js'
+    ];
+    var aviso = document.getElementById('aviso-painel');
+
+    function mostrar(html) {
+      aviso.innerHTML = '<span class="placa">Painel de edição</span>' + html;
+      aviso.hidden = false;
+    }
+
+    // Descobre sozinho o repositório quando o site está no GitHub Pages
+    // (https://usuario.github.io/repositorio/admin/) e o login quando está na Netlify.
+    function configuracaoAutomatica() {
+      var cfg = { backend: {} };
+      var host = location.hostname;
+      if (/\.github\.io$/i.test(host)) {
+        var dono = host.split('.')[0];
+        var partes = location.pathname.split('/').filter(Boolean);
+        var repo = (partes.length > 1 && partes[0] !== 'admin') ? partes[0] : host;
+        cfg.backend.repo = dono + '/' + repo;
+      }
+      if (/\.netlify\.app$/i.test(host)) cfg.backend.site_domain = host;
+      cfg.site_url = new URL('../', location.href).href;
+      cfg.display_url = cfg.site_url;
+      return cfg;
+    }
+
+    function verificarConfiguracao(cfg) {
+      return fetch('config.yml', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (texto) {
+          var faltas = [];
+          if (/site_domain:\s*NOME-DO-SEU-LOGIN/i.test(texto) && !cfg.backend.site_domain) {
+            faltas.push('Abra o arquivo <code>admin/config.yml</code> no GitHub, clique no lápis (editar) e troque ' +
+              '<code>NOME-DO-SEU-LOGIN.netlify.app</code> pelo endereço do projeto de login que você criou na Netlify ' +
+              '(por exemplo <code>mapa-cordisburgo-login.netlify.app</code>). Depois clique em “Commit changes”.');
+          }
+          if (/repo:\s*usuario\/repositorio/i.test(texto) && !cfg.backend.repo) {
+            faltas.push('No mesmo arquivo, troque <code>usuario/repositorio</code> pelo seu usuário e o nome do repositório no GitHub ' +
+              '(por exemplo <code>claraamaral/mapa-cordisburgo</code>).');
+          }
+          return faltas;
+        })
+        .catch(function () { return []; });
+    }
+
+    function iniciar() {
+      if (!window.CMS || !window.FormatosDados) {
+        mostrar('<h1>Não foi possível iniciar o painel</h1><p>Recarregue a página. Se o problema continuar, confira a conexão com a internet.</p>');
+        return;
+      }
+      window.FormatosDados.registrarNoPainel(window.CMS);
+      var cfg = configuracaoAutomatica();
+      verificarConfiguracao(cfg).then(function (faltas) {
+        if (faltas.length) {
+          mostrar('<h1>Falta um passo para o login funcionar</h1><ol><li>' + faltas.join('</li><li>') + '</li></ol>' +
+            '<p>Em um ou dois minutos o site é atualizado; então recarregue esta página. O passo a passo completo está no guia (arquivo LEIA-ME).</p>');
+          return;
+        }
+        aviso.hidden = true;
+        window.CMS.init({ config: cfg });
+      });
+    }
+
+    function carregar(i) {
+      if (i >= FONTES.length) {
+        mostrar('<h1>Não foi possível carregar o painel</h1><p>Confira a conexão com a internet e recarregue a página. ' +
+          'O painel usa o Decap CMS, carregado de um serviço gratuito (jsDelivr ou unpkg).</p>');
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = FONTES[i];
+      s.onload = iniciar;
+      s.onerror = function () { s.remove(); carregar(i + 1); };
+      document.head.appendChild(s);
+    }
+
+    if (location.protocol === 'file:') {
+      mostrar('<h1>O painel só funciona com o site publicado</h1><p>Abra o painel pelo endereço do site na internet, ' +
+        'acrescentando <code>/admin</code> no fim (por exemplo <code>https://seu-usuario.github.io/mapa-cordisburgo/admin/</code>).</p>' +
+        '<p><a href="../index.html">Voltar ao mapa</a></p>');
+    } else {
+      carregar(0);
+    }
+  })();
+  </script>
+</body>
+</html>

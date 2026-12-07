@@ -1,0 +1,9 @@
+# Configuração para o caso de o site ser publicado pela Netlify a partir do GitHub.
+# O site é estático: não há etapa de compilação, a pasta publicada é a própria raiz.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -1,0 +1,16 @@
+PASTA DE FOTOS
+==============
+
+Coloque aqui as fotos do site. Depois, cite o nome do arquivo no ponto
+(no painel de edição ou no arquivo dados/pontos.js).
+
+Dicas para os nomes dos arquivos:
+- use letras minúsculas, sem espaços e sem acentos: museu-fachada.jpg
+- o nome escrito nos dados precisa ser igual ao do arquivo,
+  inclusive maiúsculas e minúsculas (Foto.JPG é diferente de foto.jpg)
+- prefira fotos com até 2000 pixels de largura (a página
+  admin/reduzir-fotos.html reduz fotos grandes; o painel de edição
+  já reduz sozinho)
+
+Este arquivo pode ficar aqui: ele só existe para a pasta não sumir
+quando ainda não houver fotos.
