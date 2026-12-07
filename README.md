@@ -3,7 +3,7 @@
 Mapa interativo com espaços e ruas de Cordisburgo (MG), terra natal de João Guimarães Rosa.
 
 - **Autoria:** Clara Campetelli Amaral (Universidade de São Paulo, USP)
-- **Financiamento:** Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo nº [a preencher]
+- **Financiamento:** Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo nº [(2025/24088-1) no interior do Projeto Temático Métis: artes e semânticas da criação e da memória (Nº 2020/07886-8).]
 - **Versão:** 1.0 (dezembro de 2026)
 
 As opiniões, hipóteses e conclusões ou recomendações expressas neste material são de responsabilidade do(s) autor(es) e não necessariamente refletem a visão da FAPESP.
@@ -38,4 +38,4 @@ direto do computador (dois cliques em `index.html`), sem internet; nesse caso, s
 - Fontes Literata e Barlow Semi Condensed (SIL Open Font License 1.1), em `bibliotecas/fontes/`
 - Painel de edição: Decap CMS (MIT), carregado de jsDelivr ou unpkg
 
-As fotografias e os vídeos têm a autoria indicada em cada legenda.
+As fotografias têm a autoria da autora, Clara Campetelli Amaral, e devem ser citadas como tal.
