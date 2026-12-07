@@ -30,7 +30,64 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.1189772, -44.3230028",
       "descricao": "Espaço de memória mantido por José Osvaldo dos Santos, o Brasinha, morador e agente cultural de Cordisburgo. Ele reúne objetos das mais diversas origens e, sem fichas técnicas nem cordões de isolamento, pega cada um nas mãos para contar sua história: \"o objeto tem histórias. Quanto mais velho, mais histórias ficam impregnadas; igual a gente\". Brasinha recusa o título de colecionador (\"Eu sou um objeteiro\") e pinta placas de lata com flores e frases de Rosa ou de seus próprios visitantes. Na 38ª Semana Rosiana, em julho de 2026, as placas ganharam uma exposição no Museu Casa Guimarães Rosa.",
-      "fotos": [],
+      "fotos": [
+        {
+          "arquivo": "bras1.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bras2.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bras3.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bras4.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bras5.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bras6.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bras7.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bras8.jpg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        }
+      ],
       "videos": [],
       "fontes": "AMARAL, Clara Campetelli. **Artes “populares” em exposição: circuitos de exibição**. Relatório final de Iniciação Científica (Processo FAPESP nº 2025/24088-1), Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo. São Paulo, 2026. Enviado à FAPESP em dezembro de 2026.",
       "id": "ponto-de-memoria-recordanca"
@@ -284,7 +341,43 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.1224937, -44.3215166",
       "descricao": "Restaurante cujo nome vem de \"Sarapalha\", um dos contos de *Sagarana* (1946). É um dos comércios de Cordisburgo batizados com títulos da obra de Guimarães Rosa.",
-      "fotos": [],
+      "fotos": [
+        {
+          "arquivo": "sarapalha1.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "sarapalha2.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "sarapalha3.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "sarapalha4.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "sarapalha5.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        }
+      ],
       "videos": [],
       "fontes": "AMARAL, Clara Campetelli. **Artes “populares” em exposição: circuitos de exibição**. Relatório final de Iniciação Científica (Processo FAPESP nº 2025/24088-1), Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo. São Paulo, 2026. Enviado à FAPESP em dezembro de 2026.",
       "id": "restaurante-sarapalha"
