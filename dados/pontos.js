@@ -397,7 +397,15 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.1260022, -44.3223668",
       "descricao": "Posto de combustíveis que leva o nome do escritor, mais um exemplo de como a cidade foi incorporando Guimarães Rosa ao seu dia a dia, nos nomes de ruas, bairros e comércios.",
-      "fotos": [],
+      "fotos": [
+        {
+          "arquivo": "posto.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        }
+      ],
       "videos": [],
       "fontes": "AMARAL, Clara Campetelli. **Artes “populares” em exposição: circuitos de exibição**. Relatório final de Iniciação Científica (Processo FAPESP nº 2025/24088-1), Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo. São Paulo, 2026. Enviado à FAPESP em dezembro de 2026.",
       "id": "auto-posto-guimaraes-rosa"
@@ -424,6 +432,62 @@ window.DADOS_PONTOS = {
         },
         {
           "arquivo": "102_2635.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art1.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art2.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art3.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art4.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art5.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art6.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art7.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art8.JPG",
           "autoria": "Clara Campetelli Amaral",
           "data": "2026",
           "local": "Cordisburgo (MG)",
@@ -477,7 +541,22 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.1200937, -44.3219249",
       "descricao": "Biblioteca pública municipal batizada com os nomes de Riobaldo e Diadorim, o narrador e a personagem central de *Grande Sertão: Veredas* (1956).",
-      "fotos": [],
+      "fotos": [
+        {
+          "arquivo": "bib.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bib1.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        }
+      ],
       "videos": [],
       "fontes": "AMARAL, Clara Campetelli. **Artes “populares” em exposição: circuitos de exibição**. Relatório final de Iniciação Científica (Processo FAPESP nº 2025/24088-1), Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo. São Paulo, 2026. Enviado à FAPESP em dezembro de 2026.",
       "id": "biblioteca-publica-riobaldo-e-diadorim"
