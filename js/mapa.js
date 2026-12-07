@@ -37,20 +37,12 @@
 
   function camadasDeFundo() {
     var osm = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>';
-    var esri = 'Fonte: Esri, HERE, Garmin, USGS, © colaboradores do OpenStreetMap e comunidade de usuários GIS';
-    var lista = [
+    // Só o OpenStreetMap. Ele bloqueia (erro 403) páginas abertas direto do computador,
+    // então o mapa de fundo só aparece no site publicado.
+    return [
       { nome: 'OpenStreetMap', camada: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19, attribution: osm }) },
-      { nome: 'Ruas (Esri)', camada: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19, attribution: 'Mapa de fundo © <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>. ' + esri }) },
-      { nome: 'Relevo (OpenTopoMap)', camada: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-        subdomains: 'abc', maxZoom: 19, maxNativeZoom: 17,
-        attribution: osm + ', SRTM. Estilo: © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)' }) }
+        maxZoom: 19, attribution: osm }) }
     ];
-    // O servidor do OpenStreetMap bloqueia (erro 403, "Access blocked") páginas abertas
-    // direto do computador. Nesse caso o mapa começa pelo fundo da Esri.
-    if (location.protocol === 'file:') lista.push(lista.shift());
-    return lista;
   }
 
   // Se o mapa de fundo não responder, troca automaticamente pelo próximo.
@@ -116,10 +108,7 @@
     new ControleTodos().addTo(mapa);
 
     var bases = camadasDeFundo();
-    var opcoes = {};
-    bases.forEach(function (b) { opcoes[b.nome] = b.camada; });
     bases[0].camada.addTo(mapa);
-    L.control.layers(opcoes, null, { position: 'topright' }).addTo(mapa);
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);
     vigiarFundo(bases);
 
