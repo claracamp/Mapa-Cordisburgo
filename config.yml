@@ -12,7 +12,7 @@ backend:
   branch: main
 
   # >>> TROQUE AQUI: endereço do projeto de login na Netlify
-  site_domain: NOME-DO-SEU-LOGIN.netlify.app
+  site_domain: claracamp.github.io/Mapa-Cordisburgo/
 
   # Repositório do GitHub (usuario/repositorio). No GitHub Pages o painel
   # descobre sozinho; só preencha se um dia usar um domínio próprio.
