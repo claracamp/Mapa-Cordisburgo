@@ -38,14 +38,16 @@
   function camadasDeFundo() {
     var osm = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>';
     return [
-      { nome: 'OpenStreetMap', camada: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19, attribution: osm }) },
       { nome: 'Mapa claro (CARTO)', camada: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
         subdomains: 'abcd', maxZoom: 19,
         attribution: osm + ' © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' }) },
       { nome: 'Relevo (OpenTopoMap)', camada: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
         subdomains: 'abc', maxZoom: 19, maxNativeZoom: 17,
-        attribution: osm + ', SRTM. Estilo: © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)' }) }
+        attribution: osm + ', SRTM. Estilo: © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)' }) },
+      // O servidor do OpenStreetMap bloqueia (erro 403) páginas abertas direto do computador
+      // e sites sem cabeçalho Referer; por isso ele fica como última opção, não como padrão.
+      { nome: 'OpenStreetMap', camada: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, attribution: osm }) }
     ];
   }
 
