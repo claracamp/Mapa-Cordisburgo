@@ -86,6 +86,41 @@ window.DADOS_PONTOS = {
           "data": "2026",
           "local": "Cordisburgo (MG)",
           "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "brasi20.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "bras21.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "brasi22.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "brasi23.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "brasi24.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
         }
       ],
       "videos": [],
@@ -300,6 +335,27 @@ window.DADOS_PONTOS = {
           "data": "2026",
           "local": "Cordisburgo (MG)",
           "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "mcgr2.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "mcgr3.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "mcgr4.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
         }
       ],
       "videos": [],
@@ -434,7 +490,22 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.1263613, -44.3225363",
       "descricao": "Comércio cujo nome vem de *Sagarana* (1946), o primeiro livro de contos de Guimarães Rosa, que completou 80 anos em 2026. É um dos estabelecimentos de Cordisburgo batizados com nomes das obras do escritor.",
-      "fotos": [],
+      "fotos": [
+        {
+          "arquivo": "lojasagarana.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "lojasagarana2.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        }
+      ],
       "videos": [],
       "fontes": "AMARAL, Clara Campetelli. **Artes “populares” em exposição: circuitos de exibição**. Relatório final de Iniciação Científica (Processo FAPESP nº 2025/24088-1), Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo. São Paulo, 2026. Enviado à FAPESP em dezembro de 2026.",
       "id": "loja-sagarana"
@@ -444,7 +515,15 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.1284234, -44.3203122",
       "descricao": "Cemitério de Cordisburgo que traz escrita uma das frases mais conhecidas de Guimarães Rosa: “As pessoas não morrem, ficam encantadas.” A frase é do discurso de posse do escritor na Academia Brasileira de Letras, em 1967, três dias antes de sua morte. Frases de Rosa aparecem em muros e fachadas por toda a cidade.",
-      "fotos": [],
+      "fotos": [
+        {
+          "arquivo": "cemiterio.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        }
+      ],
       "videos": [],
       "fontes": "AMARAL, Clara Campetelli. **Artes “populares” em exposição: circuitos de exibição**. Relatório final de Iniciação Científica (Processo FAPESP nº 2025/24088-1), Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo. São Paulo, 2026. Enviado à FAPESP em dezembro de 2026.",
       "id": "cemiterio-com-frase-de-rosa"
@@ -605,6 +684,13 @@ window.DADOS_PONTOS = {
           "data": "2026",
           "local": "Cordisburgo (MG)",
           "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "art2.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
         }
       ],
       "videos": [],
@@ -668,6 +754,20 @@ window.DADOS_PONTOS = {
         },
         {
           "arquivo": "bib1.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "biblio3.jpeg",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        },
+        {
+          "arquivo": "biblio4.jpeg",
           "autoria": "Clara Campetelli Amaral",
           "data": "2026",
           "local": "Cordisburgo (MG)",
