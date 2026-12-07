@@ -21,7 +21,7 @@ window.DADOS_PROJETO = {
     "Testar e tensionar a tipologia de espaços expositivos de arte popular, em especial as categorias de casa-museu e museu-casa, elaborada no Projeto Temático Métis."
   ],
   "metodologia": "A pesquisa foi feita por meio de etnografia, em dois períodos de trabalho de campo em Cordisburgo, em 2026: de 28 de janeiro a 9 de fevereiro, dedicado à imersão no Museu e ao mapeamento de iniciativas locais ligadas à obra de Rosa, e em julho, durante a 38ª Semana Rosiana. Foram feitas observação participante, acompanhamento de visitas guiadas e entrevistas semiestruturadas com coordenadores do Museu, narradores do Grupo Miguilim, artesãos, comerciantes e moradores da cidade.\n\nOs pontos do mapa são lugares visitados ou identificados nesse trabalho de campo: espaços culturais, comércios, praças e ruas cujos nomes, usos ou inscrições remetem à obra de Guimarães Rosa. As fotografias foram feitas pela pesquisadora durante o campo. As descrições de cada ponto se baseiam no relatório final da pesquisa, citado como fonte em cada um deles.",
-  "origem_dos_dados": "Os pontos foram importados, em 6 de dezembro de 2026, de um mapa elaborado no Google Meu Mapas, organizado em duas camadas: “Espaços” (14 pontos) e “Ruas” (7 pontos). As coordenadas foram mantidas exatamente como no mapa original.",
+  "origem_dos_dados": "Os pontos foram importados, em 6 de dezembro de 2026, de um mapa elaborado no Google Meu Mapas, organizado em duas camadas: “Espaços” (14 pontos) e “Ruas” (7 pontos). As coordenadas foram mantidas exatamente como no mapa original. Depois, o Portal Grande Sertão e a Praça Miguilim da parte baixa da cidade, que ficam no mesmo lugar, foram reunidos num só ponto.",
   "autoria": [
     {
       "nome": "Clara Campetelli Amaral",

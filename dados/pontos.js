@@ -614,16 +614,6 @@ window.DADOS_PONTOS = {
     {
       "nome": "Praça Miguilim",
       "categoria": "Espaços",
-      "coordenadas": "-19.1173346, -44.3224787",
-      "descricao": "Praça da parte baixa da cidade que leva o nome de Miguilim, o menino protagonista de *Campo Geral*, publicado em 1956 no livro *Corpo de Baile*. Miguilim também dá nome ao grupo de jovens narradores que guiam as visitas ao Museu Casa Guimarães Rosa.",
-      "fotos": [],
-      "videos": [],
-      "fontes": "AMARAL, Clara Campetelli. **Artes “populares” em exposição: circuitos de exibição**. Relatório final de Iniciação Científica (Processo FAPESP nº 2025/24088-1), Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo. São Paulo, 2026. Enviado à FAPESP em dezembro de 2026.",
-      "id": "praca-miguilim"
-    },
-    {
-      "nome": "Praça Miguilim",
-      "categoria": "Espaços",
       "coordenadas": "-19.1377859, -44.3139081",
       "descricao": "Cordisburgo tem duas praças com o nome de Miguilim: esta fica na parte alta da cidade, no bairro em que as ruas levam nomes de obras e personagens de Guimarães Rosa, como Diadorim, Magma e Corpo de Baile. Miguilim é o menino protagonista de *Campo Geral*, publicado em 1956 no livro *Corpo de Baile*.",
       "fotos": [],
@@ -632,10 +622,10 @@ window.DADOS_PONTOS = {
       "id": "praca-miguilim-2"
     },
     {
-      "nome": "Portal Grande Sertão",
+      "nome": "Portal Grande Sertão e Praça Miguilim",
       "categoria": "Espaços",
       "coordenadas": "-19.1171708, -44.3226712",
-      "descricao": "Portal de entrada da cidade, batizado com o nome de *Grande Sertão: Veredas* (1956), o único romance de Guimarães Rosa, que completou 70 anos em 2026.",
+      "descricao": "Na parte baixa da cidade, o Portal Grande Sertão e a Praça Miguilim ocupam o mesmo lugar. O portal de entrada da cidade é batizado com o nome de *Grande Sertão: Veredas* (1956), o único romance de Guimarães Rosa, que completou 70 anos em 2026. A praça leva o nome de Miguilim, o menino protagonista de *Campo Geral*, publicado em 1956 no livro *Corpo de Baile*. Miguilim também dá nome ao grupo de jovens narradores que guiam as visitas ao Museu Casa Guimarães Rosa, e Cordisburgo tem outra praça com o mesmo nome, na parte alta da cidade.",
       "fotos": [
         {
           "arquivo": "portalgrandesertao1.JPG",
@@ -693,7 +683,15 @@ window.DADOS_PONTOS = {
       "categoria": "Espaços",
       "coordenadas": "-19.122818, -44.3225821",
       "descricao": "Academia de letras da cidade, que leva o nome do escritor mais célebre de Cordisburgo.",
-      "fotos": [],
+      "fotos": [
+        {
+          "arquivo": "academia.JPG",
+          "autoria": "Clara Campetelli Amaral",
+          "data": "2026",
+          "local": "Cordisburgo (MG)",
+          "direitos": "Fotografia feita pela pesquisadora durante o trabalho de campo da pesquisa."
+        }
+      ],
       "videos": [],
       "fontes": "AMARAL, Clara Campetelli. **Artes “populares” em exposição: circuitos de exibição**. Relatório final de Iniciação Científica (Processo FAPESP nº 2025/24088-1), Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo. São Paulo, 2026. Enviado à FAPESP em dezembro de 2026.",
       "id": "academia-cordisburguense-de-letras-guimaraes-rosa"
