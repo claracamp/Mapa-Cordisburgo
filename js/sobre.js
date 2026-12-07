@@ -212,7 +212,7 @@
 
     h += secao('creditos', 'Créditos técnicos',
       '<ul>' +
-      '<li>Mapa de fundo: dados © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, sob a licença Open Database License (ODbL). Camadas alternativas: CARTO e OpenTopoMap (CC-BY-SA).</li>' +
+      '<li>Mapa de fundo: dados © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, sob a licença Open Database License (ODbL). Camadas alternativas: Esri World Street Map (© Esri e fornecedores) e OpenTopoMap (CC-BY-SA).</li>' +
       '<li>Biblioteca de mapas: <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> 1.9.4 (licença BSD de 2 cláusulas).</li>' +
       '<li>Painel de edição: <a href="https://decapcms.org" target="_blank" rel="noopener">Decap CMS</a> (licença MIT).</li>' +
       '<li>QR code: qrcode-generator, de Kazuhiko Arase (licença MIT). “QR Code” é marca registrada da DENSO WAVE.</li>' +
